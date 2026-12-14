@@ -1,0 +1,81 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font:
+    16px/1.6 system-ui,
+    sans-serif;
+  color: #172033;
+  background: #f3f6fb;
+}
+header,
+footer {
+  padding: 1rem max(1rem, calc((100% - 960px) / 2));
+  background: #17365d;
+  color: white;
+}
+main {
+  max-width: 960px;
+  margin: 2rem auto;
+  padding: 1rem;
+}
+nav {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+nav a {
+  color: white;
+}
+a {
+  color: #1769aa;
+}
+button {
+  padding: 0.55rem 0.85rem;
+  border: 0;
+  border-radius: 6px;
+  background: #1769aa;
+  color: white;
+  cursor: pointer;
+}
+input {
+  padding: 0.6rem;
+  border: 1px solid #aebbd0;
+  border-radius: 5px;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 1rem;
+}
+.product {
+  background: white;
+  border: 1px solid #dce3ee;
+  border-radius: 12px;
+  padding: 1rem;
+}
+.featured {
+  border: 2px solid #1769aa;
+}
+.image {
+  font-size: 2rem;
+}
+form {
+  display: grid;
+  gap: 0.7rem;
+  max-width: 420px;
+}
+form label {
+  display: grid;
+  gap: 0.3rem;
+}
+small {
+  color: #a12d2d;
+}
+li {
+  margin: 0.5rem;
+}
+footer {
+  margin-top: 2rem;
+}

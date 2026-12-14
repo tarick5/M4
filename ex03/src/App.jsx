@@ -1,19 +1,46 @@
-import { useMemo, useState } from 'react';
-
-const conversoes = {
-    comprimento: { titulo: 'Comprimento', origem: 'Quilómetros', destino: 'Milhas', converter: (valor) => valor * 0.621371 },
-    massa: { titulo: 'Massa', origem: 'Quilogramas', destino: 'Libras', converter: (valor) => valor * 2.20462 },
-    temperatura: { titulo: 'Temperatura', origem: 'Celsius', destino: 'Fahrenheit', converter: (valor) => (valor * 9) / 5 + 32 }
-};
-
+const products = [
+  { name: "Caderno", price: 4.5, category: "Papelaria" },
+  { name: "Mochila", price: 32, category: "Acessórios" },
+  { name: "Garrafa", price: 12, category: "Acessórios" },
+];
+function Header() {
+  return (
+    <header>
+      <p>Módulo 4 · Exercício 03</p>
+      <h1>Loja simples</h1>
+    </header>
+  );
+}
+function ProductCard({ product }) {
+  return (
+    <article className="product">
+      <h3>{product.name}</h3>
+      <p>{product.category}</p>
+      <strong>{product.price.toFixed(2)} €</strong>
+    </article>
+  );
+}
+function ProductList({ items }) {
+  return (
+    <section className="grid">
+      {items.map((product) => (
+        <ProductCard key={product.name} product={product} />
+      ))}
+    </section>
+  );
+}
+function Footer() {
+  return <footer>{products.length} produtos · Programação Web</footer>;
+}
 export default function App() {
-    const [tipo, setTipo] = useState('comprimento');
-    const [valor, setValor] = useState('10');
-    const configuracao = conversoes[tipo];
-    const resultado = useMemo(() => {
-        const numero = Number(valor.replace(',', '.'));
-        return Number.isFinite(numero) ? configuracao.converter(numero) : null;
-    }, [valor, configuracao]);
-
-    return <main className="pagina"><p className="etiqueta">MÓDULO 4 · EXERCÍCIO 03</p><header><h1>Conversor rápido</h1><p>Altera o tipo de conversão e o resultado atualiza imediatamente.</p></header><section className="cartao"><div className="opcoes" role="group" aria-label="Tipo de conversão">{Object.entries(conversoes).map(([chave, opcao]) => <button type="button" className={tipo === chave ? 'ativo' : ''} onClick={() => setTipo(chave)} key={chave}>{opcao.titulo}</button>)}</div><div className="conversor"><label htmlFor="valor">Valor em {configuracao.origem}<input id="valor" value={valor} onChange={(evento) => setValor(evento.target.value)} inputMode="decimal" /></label><div className="seta" aria-hidden="true">→</div><div className="resultado"><span>Em {configuracao.destino}</span><strong>{resultado === null ? '—' : resultado.toLocaleString('pt-PT', { maximumFractionDigits: 2 })}</strong></div></div><p className="nota">1 {configuracao.origem.toLowerCase()} corresponde a {configuracao.converter(1).toLocaleString('pt-PT', { maximumFractionDigits: 4 })} {configuracao.destino.toLowerCase()}.</p></section></main>;
+  return (
+    <>
+      <Header />
+      <main>
+        <h2>Catálogo</h2>
+        <ProductList items={products} />
+      </main>
+      <Footer />
+    </>
+  );
 }

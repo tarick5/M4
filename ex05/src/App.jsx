@@ -1,29 +1,65 @@
-import { useEffect, useMemo, useState } from 'react';
-
-const CHAVE = 'm04-notas-rapidas';
-const notasExemplo = [{ id: 1, texto: 'Rever os componentes antes da próxima sessão.', fixa: true }, { id: 2, texto: 'Experimentar uma nova combinação de cores.', fixa: false }];
-
-function obterNotas() {
-    try { return JSON.parse(localStorage.getItem(CHAVE)) ?? notasExemplo; } catch { return notasExemplo; }
+import { useState } from "react";
+function Field({ label, id, ...props }) {
+  return (
+    <label htmlFor={id}>
+      {label}
+      <input id={id} {...props} />
+    </label>
+  );
 }
-
 export default function App() {
-    const [notas, setNotas] = useState(obterNotas);
-    const [texto, setTexto] = useState('');
-    const [erro, setErro] = useState('');
-    const ordenadas = useMemo(() => [...notas].sort((a, b) => Number(b.fixa) - Number(a.fixa)), [notas]);
-
-    useEffect(() => { localStorage.setItem(CHAVE, JSON.stringify(notas)); }, [notas]);
-
-    function adicionar(evento) {
-        evento.preventDefault();
-        const limpa = texto.trim();
-        if (limpa.length < 3) { setErro('Escreve pelo menos 3 caracteres para criar uma nota.'); return; }
-        setNotas((atuais) => [...atuais, { id: Date.now(), texto: limpa, fixa: false }]);
-        setTexto(''); setErro('');
-    }
-    function fixar(id) { setNotas((atuais) => atuais.map((nota) => nota.id === id ? { ...nota, fixa: !nota.fixa } : nota)); }
-    function remover(id) { setNotas((atuais) => atuais.filter((nota) => nota.id !== id)); }
-
-    return <main className="pagina"><header><p className="etiqueta">MÓDULO 4 · EXERCÍCIO 05</p><h1>Notas rápidas</h1><p>Aponta ideias pequenas. As tuas notas ficam guardadas neste navegador.</p></header><section className="editor"><form onSubmit={adicionar}><label htmlFor="nota">Nova nota</label><textarea id="nota" rows="4" value={texto} onChange={(evento) => setTexto(evento.target.value)} placeholder="Escreve uma ideia, uma tarefa ou uma lembrança..." /><div><p className="erro" aria-live="polite">{erro}</p><button type="submit">Guardar nota</button></div></form></section><section className="cabecalho-lista"><h2>As tuas notas</h2><span>{notas.length} guardadas</span></section><section className="notas">{ordenadas.length ? ordenadas.map((nota) => <article className={nota.fixa ? 'nota fixa' : 'nota'} key={nota.id}><p>{nota.texto}</p><div><button type="button" onClick={() => fixar(nota.id)}>{nota.fixa ? 'Desafixar' : 'Fixar'}</button><button type="button" className="apagar" onClick={() => remover(nota.id)}>Apagar</button></div></article>) : <p className="vazio">Não tens notas. Cria a primeira acima.</p>}</section></main>;
+  const [form, setForm] = useState({ name: "", email: "", password: "" });
+  const [errors, setErrors] = useState({});
+  const [sent, setSent] = useState(false);
+  function change(e) {
+    setForm({ ...form, [e.target.name]: e.target.value });
+    setSent(false);
+  }
+  function submit(e) {
+    e.preventDefault();
+    const next = {};
+    if (form.name.trim().length < 2) next.name = "Indica o teu nome.";
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email))
+      next.email = "Indica um email válido.";
+    if (form.password.length < 8)
+      next.password = "Usa pelo menos 8 caracteres.";
+    setErrors(next);
+    setSent(Object.keys(next).length === 0);
+  }
+  return (
+    <main>
+      <p>Módulo 4 · Exercício 05</p>
+      <h1>Formulário de registo</h1>
+      <form onSubmit={submit} noValidate>
+        <Field
+          label="Nome"
+          id="name"
+          name="name"
+          value={form.name}
+          onChange={change}
+        />
+        {errors.name && <small>{errors.name}</small>}
+        <Field
+          label="Email"
+          id="email"
+          name="email"
+          type="email"
+          value={form.email}
+          onChange={change}
+        />
+        {errors.email && <small>{errors.email}</small>}
+        <Field
+          label="Palavra-passe"
+          id="password"
+          name="password"
+          type="password"
+          value={form.password}
+          onChange={change}
+        />
+        {errors.password && <small>{errors.password}</small>}
+        <button type="submit">Criar conta</button>
+      </form>
+      {sent && <p role="status">Registo validado com sucesso.</p>}
+    </main>
+  );
 }
