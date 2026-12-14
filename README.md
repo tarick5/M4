@@ -9,15 +9,26 @@ Data: **02/11/2026**
 
 ### ex01 — FocusFlow: gestor de hábitos
 
-Aplicação desenvolvida em React para acompanhar hábitos diários. Permite adicionar hábitos, classificá-los por categoria, pesquisar, filtrar por estado, marcar hábitos como concluídos e removê-los.
+Gestor de hábitos com componentes reutilizáveis, filtros, pesquisa e controlo de estado.
 
-O exercício foi organizado em componentes reutilizáveis (`FormularioHabito`, `Filtros` e `CartaoHabito`) e utiliza `useState`, `useMemo` e `useEffect` para gerir o estado, calcular o resumo e atualizar o título da página.
+### ex02 — StudyPulse: cronómetro de foco
+
+Cronómetro de sessões de estudo com início, pausa e reposição. Usa `useState` e `useEffect` para controlar o tempo.
+
+### ex03 — Conversor rápido
+
+Conversor de comprimento, massa e temperatura com campos controlados e cálculo derivado através de `useMemo`.
+
+### ex04 — Estante pessoal
+
+Catálogo de livros com pesquisa, filtros por género e favoritos. Demonstra passagem de propriedades e atualização de listas.
+
+### ex05 — Notas rápidas
+
+Bloco de notas com criação, fixação e remoção de notas. As notas são guardadas no `localStorage` do navegador.
 
 ## Como executar
 
-1. No terminal, entre na pasta do exercício: `cd ex01`.
-2. Instale as dependências: `npm install`.
-3. Inicie o servidor de desenvolvimento: `npm run dev`.
-4. Abra o endereço indicado pelo Vite no navegador.
+Cada exercício React é autónomo. No terminal, entre na respetiva pasta (`ex01` a `ex05`), execute `npm install` e depois `npm run dev`.
 
-Para criar uma versão de produção, execute `npm run build`.
+Para criar uma versão de produção, execute `npm run build` dentro da pasta do exercício.
